@@ -1,0 +1,22 @@
+document.querySelector('a[href="#account"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('account').classList.toggle('active');
+});
+const modal = document.getElementById("account-modal");
+const link = document.getElementById("account-link");
+const closeBtn = document.querySelector(".close");
+
+link.addEventListener("click", function(e) {
+  e.preventDefault();
+  modal.style.display = "block";
+});
+
+closeBtn.addEventListener("click", function() {
+  modal.style.display = "none";
+});
+
+window.addEventListener("click", function(e) {
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+});

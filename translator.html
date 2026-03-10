@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translators - CINEBOX</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .translators-container {
+            width: 95%;
+            margin: 40px auto;
+        }
+
+        .translators-container h2 {
+            color: rgb(232, 6, 48);
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .translators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .translator-btn {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(232, 6, 48, 0.2), rgba(232, 6, 48, 0.05));
+            border: 2px solid rgb(232, 6, 48);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-transform: capitalize;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .translator-btn:hover {
+            background: rgba(232, 6, 48, 0.3);
+            box-shadow: 0 0 20px rgba(232, 6, 48, 0.5);
+            transform: scale(1.05);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-link a {
+            color: rgb(232, 6, 48);
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgb(232, 6, 48);
+        }
+    </style>
+</head>
+<body style="background: url('/cinebox.net/a.jpg.jpg') center/cover fixed no-repeat, url('a.jpg.jpg') center/cover fixed no-repeat; background-color:#04121a;">
+    <div class="main">
+        <div class="navbar">
+            <h2 class="logo">CINEBOX</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="index.html" class="glow-link glow-link-red">Home</a></li>
+                <li><a href="movies.php" class="glow-link glow-link-blue">Movies</a></li>
+                <li><a href="translator.html" class="glow-link glow-link-purple">Translators</a></li>
+                <li><a href="upload_movie.html" class="glow-link glow-link-green">Upload</a></li>
+                <li><a href="genre.html" class="glow-link glow-link-orange">Genre</a></li>
+            </ul>
+        </div>
+
+        <div class="translators-container">
+            <h2>🎬 Our Translators</h2>
+            <div class="translators-grid" id="translatorsGrid"></div>
+            <div class="back-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+    </div>
+
+    <script>
+        const translators = [
+            'ambassador', 'B The Great', 'B.Man', 'Bingo', 'Buringanire', 'chapa', 'Cyber', 
+            'Da Prince', 'Didier', 'Dr David', 'Dylan', 'Fasterman', 'Fey', 'Fred', 'Gaheza', 
+            'Genius', 'Habibu', 'Hakim', 'Jackson', 'Jovi', 'Junior Giti', 'K.David', 'Kappo', 
+            'Kim', 'Lee Creator', 'Master P', 'Moses', 'Mr Fire', 'Mr Jingo', 'Mr Jeromy', 
+            'Mr N ice', 'Mungeli', 'Mutibano', 'Nkuba', 'Olivier', 'P.K', 'Perfect', 
+            'Proffessor', 'Remy', 'Robert', 'Rocky', 'Romeo', 'Rumuri', 'Rwakilala', 'Ryan', 
+            'Saga', 'Saiger', 'Sankara', 'Savimbi', 'Scratch', 'Sikov', 'Silver', 'Siniya', 
+            'Sir Lex\'s', 'Six', 'TheFuture', 'Tristar', 'Vj Diva', 'Vj Eric', 'Vj Ice', 
+            'Vj King', 'Vj Steppin', 'Vj Tcr', 'Yakuza', 'Yanga', 'Yusufu', 'Zacky'
+        ];
+
+        const grid = document.getElementById('translatorsGrid');
+
+        translators.forEach((translator) => {
+            const btn = document.createElement('button');
+            btn.className = 'translator-btn';
+            btn.textContent = translator;
+            
+            btn.addEventListener('click', function() {
+                alert('Translator: ' + translator);
+            });
+
+            grid.appendChild(btn);
+        });
+
+        console.log('Loaded ' + translators.length + ' translators');
+    </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Movie - CINEBOX</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .upload-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            border: 2px solid rgb(232, 6, 48);
+        }
+        
+        .upload-container h2 {
+            color: rgb(232, 6, 48);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            color: white;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgb(232, 6, 48);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .form-group select option {
+            background: #000;
+            color: white;
+        }
+        
+        .upload-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgb(232, 6, 48);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background: rgb(255, 0, 60);
+            box-shadow: 0 0 10px rgb(232, 6, 48);
+        }
+        
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
+            border: 1px solid #0f0;
+            display: block;
+        }
+        
+        .message.error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f00;
+            border: 1px solid #f00;
+            display: block;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: rgb(232, 6, 48);
+            text-decoration: none;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style="background: url('/cinebox.net/a.jpg.jpg') center/cover fixed no-repeat, url('a.jpg.jpg') center/cover fixed no-repeat; background-color:#04121a;">
+    <div class="main">
+        <div class="navbar">
+            <h2 class="logo">CINEBOX</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="index.html" class="glow-link glow-link-red">Home</a></li>
+                <li><a href="movies.php" class="glow-link glow-link-blue">Movies</a></li>
+                <li><a href="upload_movie.html" class="glow-link glow-link-green">Upload</a></li>
+                <li><a href="genre.html" class="glow-link glow-link-orange">Genre</a></li>
+            </ul>
+        </div>
+
+        <div class="upload-container">
+            <h2>Upload New Movie</h2>
+            <div id="message" class="message"></div>
+            
+            <form id="uploadForm" method="POST" action="upload_process.php" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Movie Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter movie title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="Enter movie description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category/Genre</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Action">Action</option>
+                        <option value="Comedy">Comedy</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Old School">Old School</option>
+                        <option value="Animation">Animation</option>
+                        <option value="Adventure">Adventure</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie_url">Movie URL (from CloudGate or other source)</label>
+                    <input type="url" id="movie_url" name="movie_url" placeholder="https://my.cloudgate-app.com/..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="thumbnail">Thumbnail Image (JPG, PNG)</label>
+                    <input type="file" id="thumbnail" name="thumbnail" accept=".jpg,.jpeg,.png" required>
+                </div>
+                
+                <button type="submit" class="upload-btn">Upload Movie</button>
+            </form>
+            
+            <div class="back-link">
+                <a href="movies.php">Back to Movies</a>
+            </div>
+    </div>
+
+    <script>
+        const uploadForm = document.getElementById('uploadForm');
+        const messageDiv = document.getElementById('message');
+        
+        uploadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading message
+            messageDiv.textContent = '⏳ Uploading... Please wait...';
+            messageDiv.className = 'message success';
+            
+            const formData = new FormData(this);
+            
+            console.log('Form data entries:');
+            for (let [key, value] of formData.entries()) {
+                if (value instanceof File) {
+                    console.log(key + ':', value.name + ' (' + value.size + ' bytes)');
+                } else {
+                    console.log(key + ':', value);
+                }
+            }
+            
+            // Upload to process endpoint
+            fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+                }
+                return response.text();
+            })
+            .then(text => {
+                console.log('Upload response text:', text);
+                const data = JSON.parse(text);
+                console.log('Upload response:', data);
+                
+                messageDiv.textContent = data.message;
+                
+                if (data.success) {
+                    messageDiv.className = 'message success';
+                    uploadForm.reset();
+                    setTimeout(() => {
+                        window.location.href = 'movies.php';
+                    }, 3000);
+                } else {
+                    messageDiv.className = 'message error';
+                }
+            })
+            .catch(error => {
+                console.error('Full error:', error);
+                messageDiv.textContent = '❌ Error: ' + error.message;
+                messageDiv.className = 'message error';
+            });
+        });
+    </script>
+</body>
+</html>

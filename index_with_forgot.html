@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEBOX - Watch and Download Movies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    
+    <!-- Favicon - Multiple formats -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    
+    <style>
+        .site-favicon {
+            width: 60px;
+            height: 60px;
+            vertical-align: middle;
+            margin-right: 10px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .auth-modal.open {
+            display: flex;
+        }
+        
+        .auth-modal-content {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+        
+        .auth-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .auth-message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .auth-message.success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #0f0;
+        }
+        
+        .auth-message.error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #f00;
+        }
+    </style>
+</head>
+<body style="background: url('/cinebox.net/a.jpg.jpg') center/cover fixed no-repeat, url('a.jpg.jpg') center/cover fixed no-repeat; background-color:#04121a;">
+    <div class="main">
+        <div class="navbar">
+            <h2 class="logo">
+                <img src="/favicon.ico" alt="CINEBOX" class="site-favicon" onerror="this.style.display='none'">
+                CINEBOX
+            </h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="index.html" class="glow-link glow-link-red">Home</a></li>
+                <li><a href="movies.php" class="glow-link glow-link-blue">Movies</a></li>
+                <li><a href="translator.html" class="glow-link glow-link-purple">Translators</a></li>
+                <li><a href="upload_movie.html" class="glow-link glow-link-green">Upload</a></li>
+                <li><a href="#" id="account-link" onclick="showAuthModal(); return false;" class="glow-link glow-link-yellow">Account</a></li>
+                <li><a href="genre.html" class="glow-link glow-link-orange">Genre</a></li>
+            </ul>
+            <div class="search-box">
+                <input class="search-txt" type="text" name="" placeholder="type to search">
+                <a class="search-btn" href="#"> <i class="fas fa-search"></i></a>
+            </div>
+    </div>
+
+    <div class="movie-sections">
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Trending Now</h2>
+            <div class="movie-carousel" id="trending-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-clock"></i> Recent Movies</h2>
+            <div class="movie-carousel" id="recent-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-tv"></i> Season</h2>
+            <div class="movie-carousel" id="season-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-khanda"></i> Action Movies</h2>
+            <div class="movie-carousel" id="action-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-om"></i> Indian</h2>
+            <div class="movie-carousel" id="indian-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> Romance</h2>
+            <div class="movie-carousel" id="romance-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-dragon"></i> Cartoon</h2>
+            <div class="movie-carousel" id="cartoon-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+
+        <div class="movie-section">
+            <h2 class="section-title"><i class="fas fa-skull"></i> Horror</h2>
+            <div class="movie-carousel" id="horror-movies">
+                <div class="movie-row"><div class="loading">Loading...</div>
+            </div>
+    </div>
+
+    <a href="https://instagram.com/m.p.u.n.g.a" target="_blank" class="instagram-button">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <div id="auth-modal" class="auth-modal" role="dialog" aria-hidden="true" aria-labelledby="auth-title">
+        <div class="auth-modal-content">
+            <button class="auth-close" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+            <div id="auth-message" class="auth-message" style="display:none;"></div>
+            
+            <div class="wrapper">
+                    <div class="login_box">
+                        <div class="login-header">
+                            <span>Login</span>
+                        </div>
+
+                        <form id="login-form" onsubmit="return handleLogin(event)">
+                            <div class="input_box">
+                                <input type="text" id="user" class="input-field" required>
+                                <label for="user" class="label">Username</label>
+                                <i class="bx bx-user icon"></i>
+                            </div>
+
+                            <div class="input_box">
+                                <input type="password" id="pass" class="input-field" required>
+                                <label for="pass" class="label">Password</label>
+                                <i class="bx bx-lock-alt icon"></i>
+                            </div>
+
+                            <div class="remember-forgot">
+                                <div class="remember-me">
+                                    <input type="checkbox" id="remember">
+                                    <label for="remember">Remember me</label>
+                                </div>
+                                <div class="forgot">
+                                    <a href="forgot_password.php" style="color: #e60830;">Forgot password?</a>
+                                </div>
+
+                            <div class="input_box">
+                                <input type="submit" class="input-submit" value="Login" id="login-btn">
+                            </div>
+                        </form>
+
+                        <div class="register">
+                            <span>Don't have an account? <a href="#" onclick="showRegisterForm(); return false;">Register</a></span>
+                        </div>
+
+                    <div class="register_box" id="register-form" style="display: none;">
+                        <div class="login-header">
+                            <span>Register</span>
+                        </div>
+
+                        <form id="signup-form" onsubmit="return handleRegister(event)">
+                            <div class="input_box">
+                                <input type="text" id="reg-user" class="input-field" required>
+                                <label for="reg-user" class="label">Username</label>
+                                <i class="bx bx-user icon"></i>
+                            </div>
+
+                            <div class="input_box">
+                                <input type="email" id="reg-email" class="input-field" required>
+                                <label for="reg-email" class="label">Email</label>
+                                <i class="bx bx-envelope icon"></i>
+                            </div>
+
+                            <div class="input_box">
+                                <input type="password" id="reg-pass" class="input-field" required>
+                                <label for="reg-pass" class="label">Password</label>
+                                <i class="bx bx-lock-alt icon"></i>
+                            </div>
+
+                            <div class="input_box">
+                                <input type="password" id="reg-confirm-pass" class="input-field" required>
+                                <label for="reg-confirm-pass" class="label">Confirm Password</label>
+                                <i class="bx bx-lock-alt icon"></i>
+                            </div>
+
+                            <div class="input_box">
+                                <input type="submit" class="input-submit" value="Register" id="register-btn">
+                            </div>
+                        </form>
+
+                        <div class="register">
+                            <span>Already have an account? <a href="#" onclick="showLoginForm(); return false;">Login</a></span>
+                        </div>
+            </div>
+    </div>
+
+    <script>
+        function showAuthModal() {
+            var modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                var emailInput = modal.querySelector('#user');
+                if (emailInput) emailInput.focus();
+            }
+        }
+
+        function closeAuthModal() {
+            var modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.getElementById('auth-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAuthModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+            }
+        });
+
+        function loadMovies() {
+            fetch('get_movies.php')
+                .then(function(response) { return response.json(); })
+                .then(function(movies) {
+                    if (movies.length > 0) {
+                        var trending = movies.slice(0, 6);
+                        var recent = movies;
+                        var season = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('season'); });
+                        var action = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('action'); });
+                        var indian = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('indian'); });
+                        var romance = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('romance'); });
+                        var cartoon = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('cartoon'); });
+                        var horror = movies.filter(function(m) { return m.category && m.category.toLowerCase().includes('horror'); });
+                        
+                        if (season.length === 0) season = movies;
+                        if (action.length === 0) action = movies;
+                        if (indian.length === 0) indian = movies;
+                        if (romance.length === 0) romance = movies;
+                        if (cartoon.length === 0) cartoon = movies;
+                        if (horror.length === 0) horror = movies;
+                        
+                        displayMovies('trending-movies', trending);
+                        displayMovies('recent-movies', recent);
+                        displayMovies('season-movies', season);
+                        displayMovies('action-movies', action);
+                        displayMovies('indian-movies', indian);
+                        displayMovies('romance-movies', romance);
+                        displayMovies('cartoon-movies', cartoon);
+                        displayMovies('horror-movies', horror);
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
+                });
+        }
+
+        function displayMovies(containerId, movies) {
+            var container = document.getElementById(containerId);
+            if (movies.length === 0) {
+                container.innerHTML = '<div class="movie-row"><div class="loading">No movies</div>';
+                return;
+            }
+
+            var html = '<div class="movie-row">';
+            movies.forEach(function(movie) {
+                var thumbnail = movie.thumbnail || 'https://via.placeholder.com/200x300?text=No+Image';
+                var title = movie.title || 'Unknown';
+                var year = movie.year || '';
+                
+                html += '<div class="movie-card" onclick="playMovie(\'' + movie.id + '\')">';
+                html += '<img src="' + thumbnail + '" alt="' + title + '" onerror="this.src=\'https://via.placeholder.com/200x300?text=No+Image\'">';
+                html += '<div class="movie-overlay"><h3 class="movie-title">' + title + '</h3>';
+                if (year) html += '<p class="movie-year">' + year + '</p>';
+                html += '</div><i class="fas fa-play play-icon"></i></div>';
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function playMovie(movieId) {
+            window.open('movies.php?id=' + movieId, '_blank');
+        }
+
+        window.addEventListener('load', loadMovies);
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            var user = document.getElementById('user').value;
+            var pass = document.getElementById('pass').value;
+            var messageDiv = document.getElementById('auth-message');
+            var loginBtn = document.getElementById('login-btn');
+            
+            loginBtn.value = 'Loading...';
+            loginBtn.disabled = true;
+            
+            var email = user.indexOf('@') > 0 ? user : user + '@example.com';
+            
+            var formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', pass);
+            
+            fetch('login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                messageDiv.style.display = 'block';
+                if (data.success) {
+                    messageDiv.className = 'auth-message success';
+                    messageDiv.textContent = 'Login successful! Redirecting...';
+                    setTimeout(function() {
+                        closeAuthModal();
+                        var accountLink = document.getElementById('account-link');
+                        if (accountLink) {
+                            accountLink.innerHTML = '<i class="fas fa-user"></i> My Account';
+                        }
+                    }, 1500);
+                } else {
+                    messageDiv.className = 'auth-message error';
+                    messageDiv.textContent = data.message || 'Login failed';
+                }
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'auth-message error';
+                messageDiv.textContent = 'Connection error. Please try again.';
+            })
+            .finally(function() {
+                loginBtn.value = 'Login';
+                loginBtn.disabled = false;
+            });
+            
+            return false;
+        }
+
+        function showRegisterForm() {
+            var loginBox = document.querySelector('.login_box');
+            var registerBox = document.getElementById('register-form');
+            var messageDiv = document.getElementById('auth-message');
+            
+            messageDiv.style.display = 'none';
+            
+            if (loginBox) loginBox.style.display = 'none';
+            if (registerBox) {
+                registerBox.style.display = 'block';
+                var firstInput = registerBox.querySelector('#reg-user');
+                if (firstInput) firstInput.focus();
+            }
+        }
+
+        function showLoginForm() {
+            var loginBox = document.querySelector('.login_box');
+            var registerBox = document.getElementById('register-form');
+            var messageDiv = document.getElementById('auth-message');
+            
+            messageDiv.style.display = 'none';
+            
+            if (registerBox) registerBox.style.display = 'none';
+            if (loginBox) {
+                loginBox.style.display = 'block';
+                var firstInput = loginBox.querySelector('#user');
+                if (firstInput) firstInput.focus();
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            var username = document.getElementById('reg-user').value;
+            var email = document.getElementById('reg-email').value;
+            var password = document.getElementById('reg-pass').value;
+            var confirmPass = document.getElementById('reg-confirm-pass').value;
+            var messageDiv = document.getElementById('auth-message');
+            var registerBtn = document.getElementById('register-btn');
+            
+            if (password !== confirmPass) {
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'auth-message error';
+                messageDiv.textContent = 'Passwords do not match!';
+                return false;
+            }
+            
+            registerBtn.value = 'Loading...';
+            registerBtn.disabled = true;
+            
+            var formData = new FormData();
+            formData.append('username', username);
+            formData.append('email', email);
+            formData.append('password', password);
+            
+            fetch('signup.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                messageDiv.style.display = 'block';
+                if (data.success) {
+                    messageDiv.className = 'auth-message success';
+                    messageDiv.textContent = 'Registration successful! Please login.';
+                    setTimeout(function() {
+                        showLoginForm();
+                        document.getElementById('signup-form').reset();
+                    }, 1500);
+                } else {
+                    messageDiv.className = 'auth-message error';
+                    messageDiv.textContent = data.message || 'Registration failed';
+                }
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'auth-message error';
+                messageDiv.textContent = 'Connection error. Please try again.';
+            })
+            .finally(function() {
+                registerBtn.value = 'Register';
+                registerBtn.disabled = false;
+            });
+            
+            return false;
+        }
+    </script>
+    <title>CINEBOX</title>
+</body>
+</html>

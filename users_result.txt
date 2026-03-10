@@ -1,0 +1,13 @@
+DB Connected
+Found 2 users
+
+ID: 2
+Username: moihe
+Email: odnmkno@gmail.com
+Created: 2026-03-07 13:24:38
+---
+ID: 1
+Username: testuser
+Email: test@example.com
+Created: 2026-03-07 11:56:27
+---

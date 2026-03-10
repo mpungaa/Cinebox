@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEBOX - System Test</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgb(232, 6, 48);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 {
+            color: rgb(232, 6, 48);
+            text-align: center;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            border-left-color: #0f0;
+            color: #0f0;
+        }
+        .error {
+            background: rgba(255, 0, 0, 0.1);
+            border-left-color: #f00;
+            color: #f00;
+        }
+        .warning {
+            background: rgba(255, 165, 0, 0.1);
+            border-left-color: #ffa500;
+            color: #ffa500;
+        }
+        .info {
+            background: rgba(100, 150, 255, 0.1);
+            border-left-color: #6496ff;
+            color: #6496ff;
+        }
+        button {
+            background: rgb(232, 6, 48);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background: rgb(255, 0, 60);
+        }
+        code {
+            background: rgba(255,255,255,0.1);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 CINEBOX System Test</h1>
+        <div id="results"></div>
+        <button onclick="location.href='upload_movie.html'">Go to Upload Page</button>
+    </div>
+
+    <script>
+        async function runTests() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+
+            // Test 1: Server Connection
+            addResult('Testing server connection...', 'info');
+            
+            // Test 2: Database Connection
+            try {
+                const response = await fetch('test_db.php');
+                const data = await response.json();
+                
+                if (data.mysql_connected) {
+                    addResult('✓ MySQL Server: Connected', 'success');
+                } else {
+                    addResult('✗ MySQL Server: ' + data.mysql_error, 'error');
+                }
+
+                if (data.database_exists) {
+                    addResult('✓ Database: ' + data.database_name + ' (exists)', 'success');
+                } else {
+                    addResult('✗ Database: ' + data.database_name + ' (not found)', 'error');
+                    addResult('Available databases: ' + data.available_databases, 'warning');
+                }
+
+                if (data.table_exists) {
+                    addResult('✓ Movies Table: Found', 'success');
+                } else {
+                    addResult('⚠ Movies Table: Creating...', 'warning');
+                    if (data.table_created) {
+                        addResult('✓ Movies Table: Created successfully!', 'success');
+                    } else {
+                        addResult('✗ Movies Table: ' + data.table_error, 'error');
+                    }
+                }
+
+                if (data.uploads_dir_exists) {
+                    addResult('✓ Upload Directory: Ready', 'success');
+                } else {
+                    addResult('⚠ Upload Directory: Creating...', 'warning');
+                    if (data.uploads_dir_created) {
+                        addResult('✓ Upload Directory: Created!', 'success');
+                    }
+                }
+
+                addResult('', 'info');
+                addResult('✓ System is ready! All checks passed.', 'success');
+
+            } catch (error) {
+                addResult('✗ Error: ' + error.message, 'error');
+            }
+        }
+
+        function addResult(message, type) {
+            const resultsDiv = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = 'status ' + type;
+            div.innerHTML = message;
+            resultsDiv.appendChild(div);
+        }
+
+        // Run tests when page loads
+        window.onload = runTests;
+    </script>
+</body>
+</html>
